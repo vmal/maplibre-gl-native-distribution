@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ClearProp <vbvmalhotra@gmail.com>
 Date: Thu, 29 Oct 2026 14:18:18 -0700
-Subject: [PATCH 2/3] metal: do not block the CPU on offscreen passes
+Subject: [PATCH 2/5] metal: do not block the CPU on offscreen passes
 
 OffscreenTexture::swap() committed its command buffer and called waitUntilCompleted, stalling the render thread once per hillshade tile (maplibre-native #4684). Commit without waiting and wait only in readStillImage(), which needs the pixels.
 ---
@@ -9,7 +9,7 @@ OffscreenTexture::swap() committed its command buffer and called waitUntilComple
  1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/src/mbgl/mtl/offscreen_texture.cpp b/src/mbgl/mtl/offscreen_texture.cpp
-index 71f9fa0c92..3f7f88ee48 100644
+index 71f9fa0c9287..3f7f88ee48fa 100644
 --- a/src/mbgl/mtl/offscreen_texture.cpp
 +++ b/src/mbgl/mtl/offscreen_texture.cpp
 @@ -86,7 +86,10 @@ public:

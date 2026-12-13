@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: ClearProp <vbvmalhotra@gmail.com>
 Date: Thu, 29 Oct 2026 14:18:18 -0700
-Subject: [PATCH 3/3] ios: build with the Xcode 27 SDK
+Subject: [PATCH 3/5] ios: build with the Xcode 27 SDK
 
 Minimum iOS 15.1 in BUILD.bazel, drop the netinet6/in6.h include from MLNReachability, use std::nullopt in MLNMapSnapshotter and add an explicit enum cast in MLNMapView. No behaviour change.
 ---
@@ -12,10 +12,10 @@ Minimum iOS 15.1 in BUILD.bazel, drop the netinet6/in6.h include from MLNReachab
  4 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/platform/darwin/src/MLNMapSnapshotter.mm b/platform/darwin/src/MLNMapSnapshotter.mm
-index 0798823527..284c07c6b4 100644
+index 0798823527ad..284c07c6b46d 100644
 --- a/platform/darwin/src/MLNMapSnapshotter.mm
 +++ b/platform/darwin/src/MLNMapSnapshotter.mm
-@@ -892,8 +892,9 @@ NSArray<MLNAttributionInfo *> *MLNAttributionInfosFromAttributions(
+@@ -892,8 +892,9 @@ - (void)configureWithOptions:(MLNMapSnapshotOptions *)options {
    }
  
    // Create the snapshotter
@@ -28,10 +28,10 @@ index 0798823527..284c07c6b4 100644
    _mbglMapSnapshotter = std::make_unique<mbgl::MapSnapshotter>(
        size, pixelRatio, resourceOptions, clientOptions, *_delegateHost, localFontFamilyName);
 diff --git a/platform/darwin/src/MLNReachability.m b/platform/darwin/src/MLNReachability.m
-index 6fd10d5279..ee41b1e263 100644
+index 6fd10d527970..ee41b1e26325 100644
 --- a/platform/darwin/src/MLNReachability.m
 +++ b/platform/darwin/src/MLNReachability.m
-@@ -29,7 +29,6 @@
+@@ -29,7 +29,6 @@ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
  
  #import <sys/socket.h>
  #import <netinet/in.h>
@@ -40,7 +40,7 @@ index 6fd10d5279..ee41b1e263 100644
  #import <ifaddrs.h>
  #import <netdb.h>
 diff --git a/platform/ios/BUILD.bazel b/platform/ios/BUILD.bazel
-index a1aa24b220..c97703fe3f 100644
+index a1aa24b220cf..c97703fe3f12 100644
 --- a/platform/ios/BUILD.bazel
 +++ b/platform/ios/BUILD.bazel
 @@ -156,7 +156,7 @@ apple_xcframework(
@@ -53,10 +53,10 @@ index a1aa24b220..c97703fe3f 100644
      version = ":maplibre_ios_version",
      visibility = ["//visibility:public"],
 diff --git a/platform/ios/src/MLNMapView.mm b/platform/ios/src/MLNMapView.mm
-index 67f019eea2..f4093165e0 100644
+index 67f019eea2cc..f4093165e05f 100644
 --- a/platform/ios/src/MLNMapView.mm
 +++ b/platform/ios/src/MLNMapView.mm
-@@ -6365,7 +6365,7 @@ static void *windowScreenContext = &windowScreenContext;
+@@ -6365,7 +6365,7 @@ - (void)didUpdateLocationSignificantlyAnimated:(BOOL)animated
        completionHandler:^{
          MLNMapView *strongSelf = weakSelf;
          if (strongSelf.userTrackingState == MLNUserTrackingStateBegan ||

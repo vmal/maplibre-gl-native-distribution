@@ -16,9 +16,14 @@ fix on the next upgrade.
 | `0001-hillshade-remove-unused-render-targets` | Hillshade render targets of tiles that left the render set kept their offscreen passes running every frame. | Port of maplibre-native #4754. Drop when the upstream tag includes it. |
 | `0002-metal-offscreen-no-wait` | `OffscreenTexture::swap()` waited for the GPU once per hillshade tile, stalling the render thread while panning or zooming terrain. Waits only in `readStillImage()` now. | maplibre-native #4684 |
 | `0003-xcode-27-sdk-build-fixes` | Lets the tag build with the Xcode 27 SDK (iOS 15.1 minimum, a removed header, `std::nullopt`, an enum cast). No behaviour change. | Drop once upstream builds with Xcode 27. |
+| `0004-metal-drawable-size-guard` | Disables `MTKView.autoResizeDrawable` and avoids redundant `contentScaleFactor`/`drawableSize` rewrites on every layout pass, preventing layout feedback loops and drawable/viewport mismatches under iOS 26. | maplibre-native #4251 |
+| `0005-ios-landscape-effective-scale-factor` | Uses `UIScreen.nativeScale` (with short-side fallback) instead of `nativeBounds.width / bounds.width`, fixing the 0.75x landscape scale mismatch that clipped iPad maps in landscape. | maplibre-native #4373 (fixes #4349) |
 
-Releases: `6.25.0-clearprop.1` = `ios-v6.25.0` + 0001-0003 (the release's
-attached `.patch` is the same change as the series, as one diff).
+Releases:
+- `6.25.0-clearprop.1` = `ios-v6.25.0` + 0001-0003
+- `6.25.0-clearprop.2` = `ios-v6.25.0` + 0001-0005
+
+Each release's attached `.patch` is the same change as the series, as one diff.
 
 Not here on purpose: the iOS tile download concurrency fix (20 connections per
 host instead of 8, matching MapLibre Android) uses MapLibre's public
